@@ -99,11 +99,15 @@ Utvärdera fälten i `Guest` ett i taget. Vad bygger du in, och varför?
 
 Jag har inkluderat tre fält i klassen Guest:
 
-- GuestId: Används för att ge varje gäst ett unikt ID.
-- Name: Krävs för att identifiera gästen och koppla denne till sin bokning.
-- TelephoneNumber: Krävs för att hotellet ska kunna kontakta gästen.
+-Namn: Behövs för att kunna identifiera gästen och koppla rätt person till en bokning.
+-Telefonnummer: Kan användas för att kontakta gästen vid frågor eller ändringar som gäller bokningen.
 
-Jag har endast samlat in den information som behövs för att hantera bokningarna och undvikit att ta in onödiga uppgifter.
+Uppgifter som inte samlas in:
+
+-Systemet samlar inte in uppgifter såsom hårfärg, längd eller religion.
+-Hårfärg: Detta är inte relevant för att göra eller hantera en hotellbokning. Att samla in sådana uppgifter skulle utgöra en onödig behandling av personuppgifter.
+-Längd: Detta krävs inte för att identifiera gästen eller hantera en bokning. Det finns därför ingen anledning att lagra dessa uppgifter.
+-Religion: Enligt GDPR betraktas religion som känsliga personuppgifter och tillhör en särskild kategori av personuppgifter. Eftersom uppgifter om religion inte krävs för att hantera hotellbokningar får sådan information inte samlas in eller lagras i systemet.
 
 ## Designmönster
 
