@@ -115,8 +115,8 @@ public class Menu
         Console.Write("Ange incheckningsdatum (yyyy-MM-dd): ");
         string? checkInInput = Console.ReadLine();
 
-        if (!DateTime.TryParseExact(checkInInput,"yyyy-MM-dd",null,
-            System.Globalization.DateTimeStyles.None,out DateTime checkIn))
+        if (!DateTime.TryParseExact(checkInInput, "yyyy-MM-dd", null,
+            System.Globalization.DateTimeStyles.None, out DateTime checkIn))
         {
             Console.WriteLine("Ogiltigt datum.");
             return;
@@ -125,13 +125,13 @@ public class Menu
         Console.Write("Ange utcheckningsdatum (yyyy-MM-dd): ");
         string? checkOutInput = Console.ReadLine();
 
-        if (!DateTime.TryParseExact(checkOutInput,"yyyy-MM-dd",null,
-            System.Globalization.DateTimeStyles.None,out DateTime checkOut))
+        if (!DateTime.TryParseExact(checkOutInput, "yyyy-MM-dd", null,
+            System.Globalization.DateTimeStyles.None, out DateTime checkOut))
         {
             Console.WriteLine("Ogiltigt datum.");
             return;
         }
-        
+
         if (checkIn.Date < DateTime.Today)
         {
             Console.WriteLine("Incheckningsdatum kan inte vara i dåtid.");
@@ -369,9 +369,14 @@ public class Menu
         };
 
         // Spara bokningen i databasen
-        _repository.AddBooking(booking);
-
-        Console.WriteLine("\nBokningen har sparats!");
-        Console.WriteLine($"Bokningsnummer: {booking.BookingId}");
+        if (_repository.AddBooking(booking))
+        {
+            Console.WriteLine("Bokningen har sparats!");
+        }
+        else
+        {
+            Console.WriteLine("Rummet är redan bokat under dessa datum.");
+        }
     }
+
 }

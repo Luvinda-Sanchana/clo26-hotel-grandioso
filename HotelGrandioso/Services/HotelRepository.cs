@@ -55,10 +55,24 @@ public class HotelRepository : IHotelRepository
         _context.SaveChanges();
     }
 
-    public void AddBooking(Booking booking)
+    public bool AddBooking(Booking booking)
     {
+        // Kontrollera om rummet redan är bokat under dessa datum.
+        bool isAlreadyBooked = _context.Bookings.Any(existingBooking =>
+            existingBooking.RoomId == booking.RoomId &&
+            existingBooking.CheckIn < booking.CheckOut &&
+            existingBooking.CheckOut > booking.CheckIn);
+
+        if (isAlreadyBooked)
+        {
+            return false;
+        }
+
+        // Spara bokningen om rummet är ledigt.
         _context.Bookings.Add(booking);
         _context.SaveChanges();
+
+        return true;
     }
 
     public void DeleteBooking(Booking booking)
@@ -66,4 +80,5 @@ public class HotelRepository : IHotelRepository
         _context.Bookings.Remove(booking);
         _context.SaveChanges();
     }
+
 }

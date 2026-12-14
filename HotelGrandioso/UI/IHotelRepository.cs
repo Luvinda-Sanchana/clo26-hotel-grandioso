@@ -15,7 +15,7 @@ public interface IHotelRepository
 
     void AddGuest(Guest guest);
 
-    void AddBooking(Booking booking);
+    bool AddBooking(Booking booking);
 
     void DeleteBooking(Booking booking);
 }
